@@ -1,0 +1,378 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ScoreLlama — Test Score Progress Tracker</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <div class="ambient ambient-one"></div>
+      <div class="ambient ambient-two"></div>
+      <header class="topbar">
+        <a class="brand" href="#dashboard" data-route="dashboard" aria-label="ScoreLlama home">
+          <span class="logo-mark">🦙</span>
+          <span>
+            <strong>ScoreLlama</strong>
+            <small>SAT · LSAT · MCAT</small>
+          </span>
+        </a>
+        <nav class="nav-pills" aria-label="Primary navigation">
+          <button class="nav-pill active" data-route="dashboard">Dashboard</button>
+          <button class="nav-pill" data-route="tracker">Track Scores</button>
+          <button class="nav-pill" data-route="advanced">Advanced Export</button>
+          <button class="nav-pill" data-route="cloud">Cloud Center</button>
+        </nav>
+        <button class="ghost-button" id="resetDemo">Reset Demo</button>
+      </header>
+
+      <main>
+        <section class="page active" id="dashboard-page" data-page="dashboard">
+          <div class="hero-grid">
+            <article class="hero-card glass-card">
+              <div class="hero-copy">
+                <span class="eyebrow">Waterllama energy · test prep brain</span>
+                <h1>Keep your scores hydrated.</h1>
+                <p>ScoreLlama turns SAT, LSAT, and MCAT prep into a motivating progress loop: log practice, watch the trend climb, and export reports for coaches, parents, or your future self.</p>
+                <div class="hero-actions">
+                  <button class="primary-button" id="openAddFromHero">Add practice score</button>
+                  <button class="secondary-button" id="simpleExportTop">Export My Score Report</button>
+                </div>
+              </div>
+              <div class="mascot-panel">
+                <div class="llama-orbit">
+                  <span class="spark spark-a">✦</span>
+                  <span class="spark spark-b">✧</span>
+                  <span class="spark spark-c">◆</span>
+                  <div class="llama-face">🦙</div>
+                </div>
+                <div class="target-chip">
+                  <span>Target</span>
+                  <strong id="targetScoreHero">1550 SAT</strong>
+                </div>
+              </div>
+            </article>
+
+            <aside class="progress-card glass-card">
+              <div class="progress-ring" aria-label="Target score progress">
+                <svg viewBox="0 0 160 160">
+                  <circle class="ring-bg" cx="80" cy="80" r="66"></circle>
+                  <circle class="ring-fg" id="ringFg" cx="80" cy="80" r="66"></circle>
+                </svg>
+                <div class="ring-center">
+                  <strong id="progressPercent">86%</strong>
+                  <span>to target</span>
+                </div>
+              </div>
+              <div>
+                <p class="eyebrow">Active goal</p>
+                <h2 id="activeGoalTitle">SAT 1550</h2>
+                <p class="muted" id="activeGoalSubcopy">Latest score 1490 · 60 points left</p>
+              </div>
+            </aside>
+          </div>
+
+          <div class="stat-grid" id="statGrid"></div>
+
+          <div class="content-grid">
+            <article class="glass-card chart-card">
+              <div class="section-heading">
+                <div>
+                  <span class="eyebrow">Trend line</span>
+                  <h2>Practice score trajectory</h2>
+                </div>
+                <select id="examFilter" class="select-input" aria-label="Filter score trend by exam">
+                  <option value="All">All exams</option>
+                  <option value="SAT">SAT</option>
+                  <option value="LSAT">LSAT</option>
+                  <option value="MCAT">MCAT</option>
+                </select>
+              </div>
+              <div class="chart-wrap">
+                <svg id="trendChart" viewBox="0 0 720 260" role="img" aria-label="Score trend chart"></svg>
+              </div>
+            </article>
+
+            <article class="glass-card insights-card">
+              <span class="eyebrow">Llama readout</span>
+              <h2>What needs water?</h2>
+              <div id="insightsList" class="insights-list"></div>
+            </article>
+          </div>
+
+          <article class="glass-card log-card">
+            <div class="section-heading">
+              <div>
+                <span class="eyebrow">Recent practice</span>
+                <h2>Score log</h2>
+              </div>
+              <button class="secondary-button" id="simpleExportBottom">Export My Score Report</button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr><th>Date</th><th>Exam</th><th>Category</th><th>Total</th><th>Study</th><th>Notes</th></tr>
+                </thead>
+                <tbody id="scoreTable"></tbody>
+              </table>
+            </div>
+          </article>
+        </section>
+
+        <section class="page" id="tracker-page" data-page="tracker">
+          <div class="page-title">
+            <span class="eyebrow">Practice input</span>
+            <h1>Log a new score entry</h1>
+            <p>Use the form to add practice tests, section drills, tutoring sessions, and review blocks. Section fields automatically adjust by exam type.</p>
+          </div>
+          <div class="tracker-grid">
+            <form class="glass-card score-form" id="scoreForm">
+              <div class="form-row">
+                <label>Exam
+                  <select name="exam" id="formExam" required>
+                    <option>SAT</option>
+                    <option>LSAT</option>
+                    <option>MCAT</option>
+                  </select>
+                </label>
+                <label>Date
+                  <input name="date" type="date" required />
+                </label>
+              </div>
+              <div class="form-row">
+                <label>Category
+                  <select name="category" required>
+                    <option>Full Practice Test</option>
+                    <option>Timed Section</option>
+                    <option>Blind Review</option>
+                    <option>Tutoring</option>
+                    <option>Flashcards</option>
+                  </select>
+                </label>
+                <label>Total Score
+                  <input name="total" type="number" min="1" required />
+                </label>
+              </div>
+              <div class="section-inputs" id="sectionInputs"></div>
+              <div class="form-row">
+                <label>Study minutes
+                  <input name="minutes" type="number" min="0" value="90" />
+                </label>
+                <label>Confidence
+                  <select name="confidence">
+                    <option>High</option>
+                    <option selected>Medium</option>
+                    <option>Low</option>
+                  </select>
+                </label>
+              </div>
+              <label>Notes
+                <textarea name="notes" rows="4" placeholder="What improved? What needs review?"></textarea>
+              </label>
+              <button class="primary-button full-width" type="submit">Add score entry</button>
+            </form>
+
+            <aside class="glass-card rubric-card">
+              <span class="eyebrow">Prototype logic</span>
+              <h2>ScoreLlama turns test prep into a loop</h2>
+              <ul class="check-list">
+                <li>Log score → see trend shift</li>
+                <li>Spot weak sections instantly</li>
+                <li>Export progress for tutors or parents</li>
+                <li>Schedule cloud reports like a real study product</li>
+              </ul>
+              <div class="mini-story">
+                <strong>Current llama mood:</strong>
+                <span id="llamaMood">Optimistic and aggressively caffeinated.</span>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+        <section class="page" id="advanced-page" data-page="advanced">
+          <div class="page-title split-title">
+            <div>
+              <span class="eyebrow">Version 2 · Power user</span>
+              <h1>Advanced Export</h1>
+              <p>A professional reporting flow for students, tutors, or parents who want control over format, dates, exams, categories, filenames, and previewed rows.</p>
+            </div>
+            <button class="primary-button" id="openExportModal">Open Advanced Export Modal</button>
+          </div>
+          <div class="advanced-preview glass-card">
+            <div class="section-heading">
+              <div>
+                <span class="eyebrow">Requirement mapping</span>
+                <h2>Power-user controls included</h2>
+              </div>
+            </div>
+            <div class="feature-bento">
+              <div><strong>CSV / JSON / PDF</strong><span>Format selector with live export behavior.</span></div>
+              <div><strong>Date range</strong><span>Filter specific prep windows or trips through study plans.</span></div>
+              <div><strong>Exam + category filters</strong><span>SAT, LSAT, MCAT and practice type targeting.</span></div>
+              <div><strong>Preview table</strong><span>Shows exactly which score records will export.</span></div>
+              <div><strong>Filename + summary</strong><span>Custom naming and export stats before download.</span></div>
+              <div><strong>Loading + success</strong><span>Real UI states for a professional flow.</span></div>
+            </div>
+          </div>
+        </section>
+
+        <section class="page" id="cloud-page" data-page="cloud">
+          <div class="page-title">
+            <span class="eyebrow">Version 3 · Cloud and sharing</span>
+            <h1>Cloud Export Center</h1>
+            <p>Mocked integrations are designed as if ScoreLlama connected with email, Google Sheets, scheduled reports, cloud drives, share links, and coach-ready templates.</p>
+          </div>
+
+          <div class="cloud-grid">
+            <article class="glass-card cloud-card wide">
+              <div class="section-heading">
+                <div>
+                  <span class="eyebrow">Share progress</span>
+                  <h2>Email or sync your score report</h2>
+                </div>
+                <span class="status-pill live">Prototype flow</span>
+              </div>
+              <div class="share-form">
+                <label>Email report to
+                  <input id="emailRecipient" value="coach@example.com" />
+                </label>
+                <label>Template
+                  <select id="templateSelect">
+                    <option>Student Summary</option>
+                    <option>Parent/Coach Report</option>
+                    <option>Tutor Deep Dive</option>
+                    <option>College Application Progress Snapshot</option>
+                  </select>
+                </label>
+                <button class="primary-button" id="emailReport">Email my score report</button>
+                <button class="secondary-button" id="sheetsSync">Send to Google Sheets</button>
+              </div>
+            </article>
+
+            <article class="glass-card cloud-card">
+              <span class="eyebrow">Share link</span>
+              <h2>Progress snapshot</h2>
+              <div class="qr-card">
+                <div class="qr" aria-label="Mock QR code"></div>
+                <div>
+                  <strong>scorellama.app/s/llama-1490</strong>
+                  <p class="muted">Read-only dashboard summary for tutors, parents, or teammates.</p>
+                </div>
+              </div>
+              <button class="secondary-button full-width" id="copyLink">Copy share link</button>
+            </article>
+
+            <article class="glass-card cloud-card">
+              <span class="eyebrow">Scheduled exports</span>
+              <h2>Automate the boring part</h2>
+              <label>Cadence
+                <select id="scheduleCadence">
+                  <option>Every Sunday evening</option>
+                  <option>Monthly summary</option>
+                  <option>After every practice test</option>
+                  <option>End of each study unit</option>
+                </select>
+              </label>
+              <button class="primary-button full-width" id="scheduleExport">Schedule automatic export</button>
+            </article>
+
+            <article class="glass-card cloud-card wide">
+              <div class="section-heading">
+                <div>
+                  <span class="eyebrow">Destinations</span>
+                  <h2>Cloud storage sync status</h2>
+                </div>
+              </div>
+              <div class="destination-grid" id="destinationGrid"></div>
+            </article>
+
+            <article class="glass-card cloud-card wide">
+              <div class="section-heading">
+                <div>
+                  <span class="eyebrow">History</span>
+                  <h2>Export history</h2>
+                </div>
+                <button class="ghost-button" id="addMockHistory">Add mock export</button>
+              </div>
+              <div class="history-list" id="historyList"></div>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <div class="toast-zone" id="toastZone" aria-live="polite"></div>
+
+    <dialog class="export-modal" id="exportModal">
+      <form method="dialog" class="modal-card">
+        <div class="modal-header">
+          <div>
+            <span class="eyebrow">Version 2 export workflow</span>
+            <h2>Build a custom score report</h2>
+          </div>
+          <button class="icon-button" value="cancel" aria-label="Close export modal">×</button>
+        </div>
+
+        <div class="modal-grid">
+          <div class="modal-controls">
+            <label>Format
+              <div class="segmented" id="formatSegment">
+                <button type="button" class="segment active" data-format="CSV">CSV</button>
+                <button type="button" class="segment" data-format="JSON">JSON</button>
+                <button type="button" class="segment" data-format="PDF">PDF</button>
+              </div>
+            </label>
+            <div class="form-row">
+              <label>Start date<input id="startDate" type="date" /></label>
+              <label>End date<input id="endDate" type="date" /></label>
+            </div>
+            <div class="form-row">
+              <label>Exam
+                <select id="modalExamFilter">
+                  <option>All</option><option>SAT</option><option>LSAT</option><option>MCAT</option>
+                </select>
+              </label>
+              <label>Category
+                <select id="modalCategoryFilter">
+                  <option>All</option>
+                  <option>Full Practice Test</option>
+                  <option>Timed Section</option>
+                  <option>Blind Review</option>
+                  <option>Tutoring</option>
+                  <option>Flashcards</option>
+                </select>
+              </label>
+            </div>
+            <label>Custom filename
+              <input id="filenameInput" value="scorellama-progress-report" />
+            </label>
+            <div class="export-summary" id="exportSummary"></div>
+            <button type="button" class="primary-button full-width" id="runAdvancedExport">Prepare export</button>
+            <div class="loading-strip" id="loadingStrip"><span></span> Preparing polished report…</div>
+          </div>
+
+          <div class="preview-panel">
+            <div class="section-heading tight">
+              <div>
+                <span class="eyebrow">Preview</span>
+                <h3>Rows that will export</h3>
+              </div>
+            </div>
+            <div class="table-wrap compact">
+              <table>
+                <thead><tr><th>Date</th><th>Exam</th><th>Category</th><th>Total</th></tr></thead>
+                <tbody id="previewTable"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </form>
+    </dialog>
+
+    <script src="app.js"></script>
+  </body>
+</html>

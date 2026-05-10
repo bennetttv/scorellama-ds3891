@@ -1,0 +1,10 @@
+{
+  "name": "scorellama-assignment1",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ScoreLlama prototype for DS 3891 Assignment 1",
+  "scripts": {
+    "start": "python3 -m http.server 5173",
+    "zip": "zip -r DS3891_Assignment1_ScoreLlama_Group.zip index.html styles.css app.js README.md prompt.md report.pdf screenshots exports package.json -x '*.DS_Store'"
+  }
+}
