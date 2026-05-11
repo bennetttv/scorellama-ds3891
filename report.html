@@ -1,0 +1,115 @@
+<!doctype html><html><head><meta charset="utf-8"><title>ScoreLlama Report</title><style>@page{size:Letter;margin:.45in}body{font-family:Arial,sans-serif;background:#fffaf0;color:#17202a;line-height:1.5}main{max-width:980px;margin:auto}h1,h2,h3{color:#2f2363}pre{white-space:pre-wrap;background:#fff;border:1px solid #ddd;border-radius:12px;padding:12px;font-size:10px}.shot{page-break-inside:avoid;margin:14px 0;padding:10px;background:#fff;border:1px solid #ddd;border-radius:14px}.shot img{width:100%;max-height:620px;object-fit:contain}.caption{font-weight:bold;color:#5b4bdb}table{border-collapse:collapse;width:100%;background:white}th,td{border:1px solid #ddd;padding:8px}</style></head><body><main><h1>ScoreLlama: Standardized Test Progress Tracker</h1>
+
+<p>**DS 3891 Assignment 1 — Build a Web App with a Single Prompt**  </p>
+<p>**Group 3:** Bennett Vernon; Oliver Rubenstein (`oliver.d.rubenstein@vanderbilt.edu`); Delaney Doyle (`delaneydoyle06@gmail.com`)</p>
+
+<h2>1. Scenario</h2>
+
+<p>ScoreLlama is a standardized-test progress tracker for students preparing for the SAT, LSAT, or MCAT. Students can log practice scores over time, track section strengths and weaknesses, monitor study minutes and streaks, and export progress reports for tutors, coaches, parents, or themselves.</p>
+
+<h2>2. Step 2 Big Prompt</h2>
+
+<p><pre>Build a polished web app called ScoreLlama, inspired by habit-tracking apps like Waterllama, but for standardized test score improvement. The app should help students track SAT, LSAT, and MCAT practice scores, section breakdowns, study streaks, target goals, and progress over time.</p>
+
+<p>The app should feel motivational and playful without looking childish: a llama mascot, soft study-focused colors, clean dashboard cards, score trend visualizations, and realistic demo data. It should work well on both phone and desktop screens.</p>
+
+<p>Core app features:</p>
+<ul>
+<li>Let a student choose SAT, LSAT, or MCAT as their active exam.</li>
+<li>Let the student add a practice score entry with date, exam type, category, total score, section scores, study minutes, confidence level, and notes.</li>
+<li>Show recent score entries in a clean list.</li>
+<li>Let the user filter entries by exam and category.</li>
+<li>Let the user edit or delete existing entries.</li>
+<li>Show progress toward a target score.</li>
+<li>Show score improvement, study streak, best score, average study minutes, and section strengths/weaknesses.</li>
+<li>Store demo data in the browser so it persists during testing.</li>
+</ul>
+
+<p>Design:</p>
+<ul>
+<li>Make it look modern, clean, and beautiful.</li>
+<li>Use a playful llama/student-prep visual style with soft gradients, rounded cards, and polished dashboard details.</li>
+<li>Make it responsive for desktop and phone.</li>
+</ul>
+
+<p>Safety/rules:</p>
+<ul>
+<li>Keep the implementation self-contained in the project folder.</li>
+<li>Do not use system-level installs.</li>
+<li>Save data in the browser with localStorage.</li>
+<li>When finished, start the app so it can be tested in a browser.</pre></li>
+</ul>
+
+<h2>3. Step 3 Enhancement Prompts</h2>
+
+<h3>Enhancement 1 — Simple Export</h3>
+
+<p><pre>Create a new Git branch called feature-simple-export. Add a dashboard button labeled Export My Score Report. When clicked, download all score entries as a CSV file that can be opened in Excel or Google Sheets. Include columns for date, exam, category, total score, section scores, study minutes, confidence, and notes. Keep it simple and commit the branch.</pre></p>
+
+<h3>Enhancement 2 — Advanced Export</h3>
+
+<p><pre>Create a new Git branch called feature-advanced-export. Add an Advanced Export modal with CSV, JSON, and PDF formats, date range filters, exam filters, category filters, a preview table, custom filename field, export summary, loading state, and success state. Test each format and commit the branch.</pre></p>
+
+<h3>Enhancement 3 — Cloud and Sharing</h3>
+
+<p><pre>Create a new Git branch called feature-cloud-sharing. Build a Cloud Export Center with simulated email report, Google Sheets sync, scheduled exports, export history, share-progress link/QR, report templates, and mock Google Drive, OneDrive, and Dropbox sync status cards. Make the UI feel real even though integrations are simulated. Test and commit the branch.</pre></p>
+
+<h2>4. App Walkthrough</h2>
+
+<h3>Dashboard</h3>
+
+<p>The dashboard shows active exam, target score progress, best/latest score, improvement, streak, study time, trend chart, and section insights.</p>
+
+<p><div class="shot"><div class="caption">Dashboard</div><img src="screenshots/01-dashboard.png"></div></p>
+
+<h3>Score Entry</h3>
+
+<p>Students can add practice score entries with exam, date, category, total score, section scores, study minutes, confidence, and notes.</p>
+
+<p><div class="shot"><div class="caption">Track Scores</div><img src="screenshots/02-track-scores.png"></div></p>
+
+<h3>Enhancement 1 — Simple Export</h3>
+
+<p>A dashboard button exports all score entries as a spreadsheet-friendly CSV.</p>
+
+<p><div class="shot"><div class="caption">Simple Export</div><img src="screenshots/03-simple-export.png"></div></p>
+
+<h3>Enhancement 2 — Advanced Export</h3>
+
+<p>The advanced modal supports CSV/JSON/PDF, filters, preview, filename, summary, loading, and success state.</p>
+
+<p><div class="shot"><div class="caption">Advanced Export</div><img src="screenshots/04-advanced-export-modal.png"></div></p>
+
+<h3>Enhancement 3 — Cloud Export Center</h3>
+
+<p>The cloud center mocks email reports, Sheets sync, scheduled exports, history, share link/QR, templates, and cloud destinations.</p>
+
+<p><div class="shot"><div class="caption">Cloud Export</div><img src="screenshots/05-cloud-export-center.png"></div></p>
+
+<h3>Mobile Layout</h3>
+
+<p>The app is responsive for phone screens.</p>
+
+<p><div class="shot"><div class="caption">Mobile</div><img src="screenshots/06-mobile-responsive.png"></div></p>
+
+<h2>5. Requirement Mapping</h2>
+
+<p>| Requirement | Status | Evidence |</p>
+<p>| --- | --- | --- |</p>
+<p>| Scenario chosen | Complete | Standardized-test progress tracker |</p>
+<p>| Step 2 big prompt | Complete | `prompt.md`, section 2 |</p>
+<p>| Step 3 enhancement prompts | Complete | `prompt.md`, section 3 |</p>
+<p>| Add entries | Complete | Score entry form |</p>
+<p>| View list/filter/edit/delete | Complete | Practice log and controls |</p>
+<p>| Dashboard/summary | Complete | Score cards, trend, insights |</p>
+<p>| Modern responsive design | Complete | Desktop/mobile screenshots |</p>
+<p>| Data persistence | Complete | localStorage |</p>
+<p>| Enhancement branches/features | Complete | Simple export, advanced export, cloud sharing |</p>
+<p>| Screenshots | Complete | `screenshots/` |</p>
+
+<h2>6. Prototype Limitations</h2>
+
+<ul>
+<li>Email, Google Sheets, scheduled exports, and cloud storage are simulated UI flows.</li>
+<li>CSV/JSON downloads are functional; PDF is generated as a browser-friendly report.</li>
+</ul></main></body></html>
